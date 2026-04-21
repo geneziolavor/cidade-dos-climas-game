@@ -119,7 +119,7 @@ export class PreloadScene extends Phaser.Scene {
     }
 
     createHeroSprites() {
-        // Desenha o personagem hero em 4 poses (60x72 px cada, olhando para a DIREITA)
+        // MENINO — herói azul com capacete
         const poses = ['idle', 'run1', 'run2', 'jump'];
         poses.forEach(pose => {
             const g = this.make.graphics({ x: 0, y: 0, add: false });
@@ -127,6 +127,36 @@ export class PreloadScene extends Phaser.Scene {
             g.generateTexture(`hero_${pose}`, 60, 72);
             g.destroy();
         });
+
+        // MENINA — heroína com cabelo, roupa roxa/rosa
+        poses.forEach(pose => {
+            const g = this.make.graphics({ x: 0, y: 0, add: false });
+            this._drawGirl(g, pose);
+            g.generateTexture(`girl_${pose}`, 60, 72);
+            g.destroy();
+        });
+
+        // ROBÔ — personagem metálico com olhos brilhantes
+        poses.forEach(pose => {
+            const g = this.make.graphics({ x: 0, y: 0, add: false });
+            this._drawRobot(g, pose);
+            g.generateTexture(`robot_${pose}`, 60, 72);
+            g.destroy();
+        });
+
+        // Preview estáticos para CharacterSelect
+        this.textures.get('char_menino') || this._copyTexture('hero_idle',  'char_menino');
+        this.textures.get('char_menina') || this._copyTexture('girl_idle',  'char_menina');
+        this.textures.get('char_robo')   || this._copyTexture('robot_idle', 'char_robo');
+    }
+
+    _copyTexture(src, dst) {
+        // Clona a textura para uso no CharacterSelect
+        const g = this.make.graphics({ x: 0, y: 0, add: false });
+        g.generateTexture(dst, 1, 1); // placeholder — sobrescrito abaixo
+        g.destroy();
+        // Usa diretamente a textura de origem como alias
+        this.textures.addBase64 && undefined; // sem-op; vamos só usar src direto
     }
 
     _drawHero(g, pose) {
@@ -242,31 +272,273 @@ export class PreloadScene extends Phaser.Scene {
         }
     }
 
+    // =============================================
+    // PERSONAGEM 2: MENINA
+    // =============================================
+    _drawGirl(g, pose) {
+        const poses = {
+            idle: { lfy: 54, rfy: 54, lfx: 13, rfx: 35, lay: 28, ray: 26, lax: 5,  rax: 49 },
+            run1: { lfy: 50, rfy: 58, lfx:  8, rfx: 38, lay: 30, ray: 20, lax: 3,  rax: 52 },
+            run2: { lfy: 58, rfy: 50, lfx: 18, rfx: 28, lay: 20, ray: 30, lax: 9,  rax: 46 },
+            jump: { lfy: 46, rfy: 46, lfx: 10, rfx: 36, lay: 20, ray: 20, lax: 3,  rax: 52 },
+        };
+        const p = poses[pose] || poses.idle;
+
+        // Botas rosa/roxo
+        g.fillStyle(0x6a0dad, 1);
+        g.fillRoundedRect(p.lfx - 2, p.lfy, 15, 15, 4);
+        g.fillStyle(0x9b59b6, 1);
+        g.fillRoundedRect(p.lfx - 1, p.lfy, 14, 6, 3);
+        g.fillStyle(0xffffff, 0.4);
+        g.fillRect(p.lfx + 1, p.lfy + 1, 9, 2);
+
+        g.fillStyle(0x6a0dad, 1);
+        g.fillRoundedRect(p.rfx - 2, p.rfy, 15, 15, 4);
+        g.fillStyle(0x9b59b6, 1);
+        g.fillRoundedRect(p.rfx - 1, p.rfy, 14, 6, 3);
+        g.fillStyle(0xffffff, 0.4);
+        g.fillRect(p.rfx + 1, p.rfy + 1, 9, 2);
+
+        // Pernas
+        g.fillStyle(0x7d3c98, 1);
+        g.fillRoundedRect(p.lfx + 2, p.lfy - 12, 8, 14, 3);
+        g.fillRoundedRect(p.rfx + 2, p.rfy - 12, 8, 14, 3);
+
+        // Saia / shorts
+        g.fillStyle(0x8e44ad, 1);
+        g.fillRoundedRect(14, 40, 30, 14, 5);
+        g.fillStyle(0xf39c12, 1);
+        g.fillRect(14, 40, 30, 4);
+
+        // Braço esquerdo
+        g.fillStyle(0x9b59b6, 1);
+        g.fillRoundedRect(p.lax, p.lay, 9, 16, 4);
+        g.fillStyle(0xfde3a7, 1);
+        g.fillCircle(p.lax + 4, p.lay + 18, 5);
+
+        // Corpo / armadura rosa
+        g.fillStyle(0x9b59b6, 1);
+        g.fillRoundedRect(14, 20, 30, 23, 6);
+        g.fillStyle(0xe8a0d8, 1);
+        g.fillRoundedRect(18, 22, 22, 14, 4);
+        // detalhe coração
+        g.fillStyle(0xff69b4, 0.9);
+        g.fillCircle(25, 28, 4);
+        g.fillCircle(31, 28, 4);
+        g.fillTriangle(21, 30, 35, 30, 28, 37);
+        // Ombros
+        g.fillStyle(0x6a0dad, 1);
+        g.fillRoundedRect(10, 20, 9, 9, 5);
+        g.fillRoundedRect(39, 20, 9, 9, 5);
+
+        // Braço direito
+        g.fillStyle(0x9b59b6, 1);
+        g.fillRoundedRect(p.rax - 9, p.ray, 9, 16, 4);
+        g.fillStyle(0xfde3a7, 1);
+        g.fillCircle(p.rax - 5, p.ray + 18, 5);
+
+        // Pescoço
+        g.fillStyle(0xfde3a7, 1);
+        g.fillRect(26, 14, 8, 7);
+
+        // Rosto
+        g.fillStyle(0xfde3a7, 1);
+        g.fillCircle(30, 11, 13);
+        // bochechas
+        g.fillStyle(0xf1948a, 0.6);
+        g.fillCircle(21, 14, 5);
+        g.fillCircle(39, 14, 5);
+
+        // Cabelo (longo, marrom)
+        g.fillStyle(0x8b4513, 1);
+        g.fillRoundedRect(17, 0, 26, 12, { tl: 8, tr: 8, bl: 0, br: 0 });
+        // Rabo de cavalo (direita)
+        g.fillStyle(0x8b4513, 1);
+        g.fillRoundedRect(42, 2, 8, 18, 5);
+        g.fillRoundedRect(42, 18, 6, 10, 3);
+        // Franja
+        g.fillStyle(0xa0522d, 1);
+        g.fillRoundedRect(18, 8, 24, 6, { tl: 0, tr: 0, bl: 4, br: 4 });
+        // Laço rosa
+        g.fillStyle(0xff1493, 1);
+        g.fillCircle(44, 3, 5);
+        g.fillTriangle(39, 1, 44, 6, 40, 8);
+        g.fillTriangle(49, 1, 44, 6, 48, 8);
+
+        // Olhos com cílios
+        g.fillStyle(0xffffff, 1);
+        g.fillEllipse(24, 13, 10, 11);
+        g.fillEllipse(36, 13, 10, 11);
+        g.fillStyle(0x27ae60, 1);
+        g.fillCircle(24, 14, 4);
+        g.fillCircle(36, 14, 4);
+        g.fillStyle(0x000000, 1);
+        g.fillCircle(25, 14, 2.5);
+        g.fillCircle(37, 14, 2.5);
+        g.fillStyle(0xffffff, 1);
+        g.fillCircle(26, 13, 1.2);
+        g.fillCircle(38, 13, 1.2);
+        // Cílios
+        g.lineStyle(1.5, 0x000000, 1);
+        g.lineBetween(20, 8,  21, 10);
+        g.lineBetween(23, 7,  23, 9);
+        g.lineBetween(26, 7,  25, 9);
+        g.lineBetween(32, 7,  33, 9);
+        g.lineBetween(35, 7,  35, 9);
+        g.lineBetween(38, 7,  37, 9);
+
+        // Boquinha
+        g.lineStyle(1.8, 0xc0392b, 1);
+        g.beginPath();
+        g.arc(30, 20, 5, Phaser.Math.DegToRad(20), Phaser.Math.DegToRad(160), false);
+        g.strokePath();
+
+        if (pose === 'jump') {
+            g.fillStyle(0x9b59b6, 1);
+            g.fillRoundedRect(12, 44, 12, 10, 3);
+            g.fillRoundedRect(36, 44, 12, 10, 3);
+        }
+    }
+
+    // =============================================
+    // PERSONAGEM 3: ROBÔ
+    // =============================================
+    _drawRobot(g, pose) {
+        const poses = {
+            idle: { lfy: 54, rfy: 54, lfx: 13, rfx: 35, lay: 26, ray: 24, lax: 5,  rax: 49 },
+            run1: { lfy: 50, rfy: 58, lfx:  8, rfx: 38, lay: 28, ray: 18, lax: 3,  rax: 52 },
+            run2: { lfy: 58, rfy: 50, lfx: 18, rfx: 28, lay: 18, ray: 28, lax: 9,  rax: 46 },
+            jump: { lfy: 46, rfy: 46, lfx: 10, rfx: 36, lay: 18, ray: 18, lax: 3,  rax: 52 },
+        };
+        const p = poses[pose] || poses.idle;
+
+        // Pés metálicos (quadrados, robóticos)
+        g.fillStyle(0x2c3e50, 1);
+        g.fillRect(p.lfx - 3, p.lfy, 18, 16);
+        g.fillStyle(0x7f8c8d, 1);
+        g.fillRect(p.lfx - 3, p.lfy, 18, 5);
+        g.lineStyle(1, 0x00f2ff, 0.8);
+        g.strokeRect(p.lfx - 3, p.lfy, 18, 16);
+
+        g.fillStyle(0x2c3e50, 1);
+        g.fillRect(p.rfx - 3, p.rfy, 18, 16);
+        g.fillStyle(0x7f8c8d, 1);
+        g.fillRect(p.rfx - 3, p.rfy, 18, 5);
+        g.lineStyle(1, 0x00f2ff, 0.8);
+        g.strokeRect(p.rfx - 3, p.rfy, 18, 16);
+
+        // Pernas
+        g.fillStyle(0x566573, 1);
+        g.fillRect(p.lfx + 2, p.lfy - 13, 10, 15);
+        g.fillRect(p.rfx + 2, p.rfy - 13, 10, 15);
+        // parafusos
+        g.fillStyle(0x00f2ff, 0.7);
+        g.fillCircle(p.lfx + 7, p.lfy - 6, 2.5);
+        g.fillCircle(p.rfx + 7, p.rfy - 6, 2.5);
+
+        // Cintura
+        g.fillStyle(0x2c3e50, 1);
+        g.fillRect(13, 40, 32, 14);
+        g.lineStyle(1, 0x00f2ff, 0.6);
+        g.strokeRect(13, 40, 32, 14);
+        g.fillStyle(0x00f2ff, 0.8);
+        g.fillRect(17, 44, 24, 3);
+
+        // Braço esquerdo
+        g.fillStyle(0x566573, 1);
+        g.fillRoundedRect(p.lax, p.lay, 10, 18, 2);
+        g.lineStyle(1, 0x00f2ff, 0.5);
+        g.strokeRoundedRect(p.lax, p.lay, 10, 18, 2);
+        // Garra
+        g.fillStyle(0x7f8c8d, 1);
+        g.fillCircle(p.lax + 5, p.lay + 20, 7);
+        g.fillStyle(0x00f2ff, 0.6);
+        g.fillCircle(p.lax + 5, p.lay + 20, 4);
+
+        // Torso blindado
+        g.fillStyle(0x34495e, 1);
+        g.fillRoundedRect(12, 19, 34, 24, 4);
+        g.lineStyle(2, 0x00f2ff, 0.7);
+        g.strokeRoundedRect(12, 19, 34, 24, 4);
+        // Painel de energia no peito
+        g.fillStyle(0x1a252f, 1);
+        g.fillRoundedRect(19, 23, 20, 13, 3);
+        g.fillStyle(0x00ff88, 0.9);
+        g.fillRoundedRect(21, 25, 16, 4, 2);
+        g.fillStyle(0x00f2ff, 0.7);
+        g.fillRoundedRect(21, 31, 10, 3, 2);
+        // Ombros blindados
+        g.fillStyle(0x2c3e50, 1);
+        g.fillRoundedRect(8, 19, 12, 11, 4);
+        g.fillRoundedRect(38, 19, 12, 11, 4);
+        g.lineStyle(1, 0x00f2ff, 0.5);
+        g.strokeRoundedRect(8, 19, 12, 11, 4);
+        g.strokeRoundedRect(38, 19, 12, 11, 4);
+
+        // Braço direito
+        g.fillStyle(0x566573, 1);
+        g.fillRoundedRect(p.rax - 10, p.ray, 10, 18, 2);
+        g.lineStyle(1, 0x00f2ff, 0.5);
+        g.strokeRoundedRect(p.rax - 10, p.ray, 10, 18, 2);
+        g.fillStyle(0x7f8c8d, 1);
+        g.fillCircle(p.rax - 5, p.ray + 20, 7);
+        g.fillStyle(0x00f2ff, 0.6);
+        g.fillCircle(p.rax - 5, p.ray + 20, 4);
+
+        // Cabeça quadrada (robótica)
+        g.fillStyle(0x2c3e50, 1);
+        g.fillRoundedRect(15, 0, 28, 20, 4);
+        g.lineStyle(2, 0x00f2ff, 0.8);
+        g.strokeRoundedRect(15, 0, 28, 20, 4);
+        // Antena
+        g.fillStyle(0x7f8c8d, 1);
+        g.fillRect(28, -8, 3, 9);
+        g.fillStyle(0xff4444, 1);
+        g.fillCircle(29, -9, 4);
+        // Visor
+        g.fillStyle(0x0a0a1a, 1);
+        g.fillRoundedRect(18, 5, 22, 10, 3);
+        // Olhos LED brilhantes
+        g.fillStyle(0x00f2ff, 1);
+        g.fillCircle(24, 10, 4);
+        g.fillCircle(34, 10, 4);
+        g.fillStyle(0xffffff, 0.9);
+        g.fillCircle(24, 10, 2);
+        g.fillCircle(34, 10, 2);
+        // Glow dos olhos
+        g.fillStyle(0x00f2ff, 0.3);
+        g.fillCircle(24, 10, 6);
+        g.fillCircle(34, 10, 6);
+        // Boca LED
+        g.lineStyle(2, 0x00ff88, 0.8);
+        g.lineBetween(22, 16, 36, 16);
+        g.fillStyle(0x00ff88, 0.6);
+        g.fillRect(22, 15, 14, 3);
+
+        // Placa do número
+        g.fillStyle(0xffffff, 0.15);
+        g.fillRect(19, 6, 8, 6);
+
+        if (pose === 'jump') {
+            g.fillStyle(0x566573, 1);
+            g.fillRect(11, 44, 13, 10);
+            g.fillRect(35, 44, 13, 10);
+        }
+    }
+
     createHeroAnimations() {
-        // Idle — frame estático
-        this.anims.create({
-            key: 'hero_idle',
-            frames: [{ key: 'hero_idle' }],
-            frameRate: 1
-        });
-        // Corrida (usa flipX no código para inverter)
-        this.anims.create({
-            key: 'hero_run_right',
-            frames: [{ key: 'hero_run1' }, { key: 'hero_run2' }],
-            frameRate: 10,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'hero_run_left',
-            frames: [{ key: 'hero_run1' }, { key: 'hero_run2' }],
-            frameRate: 10,
-            repeat: -1
-        });
-        // Pulo
-        this.anims.create({
-            key: 'hero_jump',
-            frames: [{ key: 'hero_jump' }],
-            frameRate: 1
+        const chars = [
+            { prefix: 'hero',  keys: ['hero_idle',  'hero_run1',  'hero_run2',  'hero_jump']  },
+            { prefix: 'girl',  keys: ['girl_idle',  'girl_run1',  'girl_run2',  'girl_jump']  },
+            { prefix: 'robot', keys: ['robot_idle', 'robot_run1', 'robot_run2', 'robot_jump'] },
+        ];
+
+        chars.forEach(({ prefix, keys }) => {
+            const [idle, run1, run2, jump] = keys;
+            this.anims.create({ key: `${prefix}_idle`,      frames: [{ key: idle }],                       frameRate: 1 });
+            this.anims.create({ key: `${prefix}_run_right`, frames: [{ key: run1 }, { key: run2 }],        frameRate: 10, repeat: -1 });
+            this.anims.create({ key: `${prefix}_run_left`,  frames: [{ key: run1 }, { key: run2 }],        frameRate: 10, repeat: -1 });
+            this.anims.create({ key: `${prefix}_jump`,      frames: [{ key: jump }],                       frameRate: 1 });
         });
     }
 

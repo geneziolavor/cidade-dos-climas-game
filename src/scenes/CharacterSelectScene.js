@@ -22,9 +22,9 @@ export class CharacterSelectScene extends Phaser.Scene {
         }).setOrigin(0.5).setShadow(0, 0, '#00f2ff', 20, true, true);
 
         const chars = [
-            { id: 'boy',   name: 'MENINO', tint: 0xffffff, color: 0x3498db },
-            { id: 'girl',  name: 'MENINA', tint: 0xff88cc, color: 0xff00ff },
-            { id: 'robot', name: 'ROBÔ',   tint: 0x88ffcc, color: 0x00ff88 }
+            { id: 'boy',   name: 'MENINO', sprite: 'hero_idle',  prefix: 'hero',  color: 0x3498db },
+            { id: 'girl',  name: 'MENINA', sprite: 'girl_idle',  prefix: 'girl',  color: 0xff00ff },
+            { id: 'robot', name: 'ROBÔ',   sprite: 'robot_idle', prefix: 'robot', color: 0x00ff88 },
         ];
 
         chars.forEach((c, i) => {
@@ -47,7 +47,7 @@ export class CharacterSelectScene extends Phaser.Scene {
         bg.lineStyle(3, 0x1e293b, 1);
         bg.strokeRoundedRect(-w/2, -h/2, w, h, 20);
 
-        const sprite = this.add.image(0, -50, 'hero_idle').setScale(3.5).setTint(char.tint);
+        const sprite = this.add.image(0, -50, char.sprite).setScale(3.5);
         
         const nameText = this.add.text(0, 80, char.name, {
             fontFamily: 'Orbitron', fontSize: '24px', fontWeight: '900', fill: '#fff'
@@ -85,7 +85,7 @@ export class CharacterSelectScene extends Phaser.Scene {
         });
 
         selectBtn.on('pointerdown', () => {
-            localStorage.setItem('selectedChar', JSON.stringify({ id: char.id, tint: char.tint }));
+            localStorage.setItem('selectedChar', JSON.stringify({ id: char.id, prefix: char.prefix }));
             this.scene.start('LevelSelectScene', { multiplayer: this.multiplayer });
         });
     }

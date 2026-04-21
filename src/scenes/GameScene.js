@@ -154,10 +154,10 @@ export class GameScene extends Phaser.Scene {
             g.destroy();
         }
 
-        // JOGADOR 1 — aplica tint do personagem selecionado
-        const savedChar = JSON.parse(localStorage.getItem('selectedChar') || '{"tint":16777215}');
-        this.player = this._createPlayer(120, H - 130, 'hero_idle', 1, levelConfig.particle);
-        this.player.setTint(savedChar.tint || 0xffffff);
+        // JOGADOR 1 — carrega sprite e animações do personagem selecionado
+        const savedChar = JSON.parse(localStorage.getItem('selectedChar') || '{"prefix":"hero"}');
+        this.charPrefix = savedChar.prefix || 'hero';
+        this.player = this._createPlayer(120, H - 130, `${this.charPrefix}_idle`, 1, levelConfig.particle);
         this.player.setCollideWorldBounds(true);
         
         // JOGADOR 2 (Opcional)
@@ -615,10 +615,10 @@ export class GameScene extends Phaser.Scene {
 
     _createPlayer(x, y, tex, id, particleColor) {
         // Usa o sprite desenhado no canvas (hero_idle)
-        const p = this.physics.add.sprite(x, y, 'hero_idle');
-        p.setScale(1.9);          // personagem maior e mais visível
+        const p = this.physics.add.sprite(x, y, tex);
+        p.setScale(1.9);
         p.setDepth(5);
-        p.play('hero_idle');
+        p.play(`${this.charPrefix || 'hero'}_idle`);
         // Hitbox proporcional ao novo tamanho
         p.body.setSize(22, 54);
         p.body.setOffset(19, 12);
@@ -699,30 +699,31 @@ export class GameScene extends Phaser.Scene {
                             (alt && Phaser.Input.Keyboard.JustDown(alt.up));
 
         // Movimentação Horizontal
+        const cp = (id === 1) ? (this.charPrefix || 'hero') : 'hero';
+
         if (goLeft) {
             p.setVelocityX(-speed);
-            p.setFlipX(true);                   // vira para a esquerda
-            if (onGround && p.anims.currentAnim?.key !== 'hero_run_left')  p.play('hero_run_left');
+            p.setFlipX(true);
+            if (onGround && p.anims.currentAnim?.key !== `${cp}_run_left`)  p.play(`${cp}_run_left`);
             if (onGround && Math.random() > 0.6) this.emitParticles(p.x, p.y + 20, 0xcccccc);
         } else if (goRight) {
             p.setVelocityX(speed);
-            p.setFlipX(false);                  // vira para a direita (padrão)
-            if (onGround && p.anims.currentAnim?.key !== 'hero_run_right') p.play('hero_run_right');
+            p.setFlipX(false);
+            if (onGround && p.anims.currentAnim?.key !== `${cp}_run_right`) p.play(`${cp}_run_right`);
             if (onGround && Math.random() > 0.6) this.emitParticles(p.x, p.y + 20, 0xcccccc);
         } else {
             p.setVelocityX(0);
-            if (onGround && p.anims.currentAnim?.key !== 'hero_idle') p.play('hero_idle');
+            if (onGround && p.anims.currentAnim?.key !== `${cp}_idle`) p.play(`${cp}_idle`);
         }
 
-        // Animação de pulo no ar
-        if (inAir && p.anims.currentAnim?.key !== 'hero_jump') p.play('hero_jump');
+        if (inAir && p.anims.currentAnim?.key !== `${cp}_jump`) p.play(`${cp}_jump`);
 
         // --- PULO ---
         if (jumpPressed) {
             if (canJump) {
                 p.setVelocityY(jumpVel);
                 p.setData('coyote', 0);
-                p.play('hero_jump');
+                p.play(`${cp}_jump`);
                 this.audio.playJump();
                 this.emitParticles(p.x, p.y + 20, 0xffffff);
             } else {
@@ -730,7 +731,7 @@ export class GameScene extends Phaser.Scene {
                 if (canDbl) {
                     p.setVelocityY(jumpVel * GAME_CONFIG.DOUBLE_JUMP_MULTIPLIER);
                     if (id === 1) this.canDblJump = false; else this.canDblJump2 = false;
-                    p.play('hero_jump');
+                    p.play(`${cp}_jump`);
                     this.cameras.main.shake(100, 0.005);
                     this.audio.playJump();
                 }
