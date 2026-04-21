@@ -154,8 +154,10 @@ export class GameScene extends Phaser.Scene {
             g.destroy();
         }
 
-        // JOGADOR 1
+        // JOGADOR 1 — aplica tint do personagem selecionado
+        const savedChar = JSON.parse(localStorage.getItem('selectedChar') || '{"tint":16777215}');
         this.player = this._createPlayer(120, H - 130, 'hero_idle', 1, levelConfig.particle);
+        this.player.setTint(savedChar.tint || 0xffffff);
         this.player.setCollideWorldBounds(true);
         
         // JOGADOR 2 (Opcional)
@@ -612,14 +614,14 @@ export class GameScene extends Phaser.Scene {
     }
 
     _createPlayer(x, y, tex, id, particleColor) {
-        // Usa o sprite desenhado no canvas (hero_idle) — ignora o parâmetro tex legado
+        // Usa o sprite desenhado no canvas (hero_idle)
         const p = this.physics.add.sprite(x, y, 'hero_idle');
-        p.setScale(GAME_CONFIG.PLAYER_SCALE);
+        p.setScale(1.9);          // personagem maior e mais visível
         p.setDepth(5);
         p.play('hero_idle');
-        // Hitbox ajustada para o novo sprite 60x72
-        p.body.setSize(24, 58);
-        p.body.setOffset(18, 10);
+        // Hitbox proporcional ao novo tamanho
+        p.body.setSize(22, 54);
+        p.body.setOffset(19, 12);
         p.setBounce(GAME_CONFIG.BOUNCE);
         
         // Sombra 3D — dupla camada (blur externo + núcleo)
@@ -689,33 +691,34 @@ export class GameScene extends Phaser.Scene {
 
         const inAir = !onGround;
 
+        // Player 1 aceita WASD E setas — Player 2 só setas
+        const alt = (id === 1) ? this.cursors : null;
+        const goLeft  = input.left.isDown  || (alt && alt.left.isDown);
+        const goRight = input.right.isDown || (alt && alt.right.isDown);
+        const jumpPressed = Phaser.Input.Keyboard.JustDown(input.up) ||
+                            (alt && Phaser.Input.Keyboard.JustDown(alt.up));
+
         // Movimentação Horizontal
-        if (input.left.isDown) {
+        if (goLeft) {
             p.setVelocityX(-speed);
-            p.setFlipX(true);   // vira o sprite para a esquerda
-            if (onGround) {
-                if (p.anims.currentAnim?.key !== 'hero_run_left') p.play('hero_run_left');
-            }
-            if (onGround && Math.random() > 0.5) this.emitParticles(p.x, p.y + 20, 0xcccccc);
-        } else if (input.right.isDown) {
+            p.setFlipX(true);                   // vira para a esquerda
+            if (onGround && p.anims.currentAnim?.key !== 'hero_run_left')  p.play('hero_run_left');
+            if (onGround && Math.random() > 0.6) this.emitParticles(p.x, p.y + 20, 0xcccccc);
+        } else if (goRight) {
             p.setVelocityX(speed);
-            p.setFlipX(false);  // sprite olhando para a direita (padrão)
-            if (onGround) {
-                if (p.anims.currentAnim?.key !== 'hero_run_right') p.play('hero_run_right');
-            }
-            if (onGround && Math.random() > 0.5) this.emitParticles(p.x, p.y + 20, 0xcccccc);
+            p.setFlipX(false);                  // vira para a direita (padrão)
+            if (onGround && p.anims.currentAnim?.key !== 'hero_run_right') p.play('hero_run_right');
+            if (onGround && Math.random() > 0.6) this.emitParticles(p.x, p.y + 20, 0xcccccc);
         } else {
             p.setVelocityX(0);
             if (onGround && p.anims.currentAnim?.key !== 'hero_idle') p.play('hero_idle');
         }
 
-        // Animação de pulo (sobrepõe corrida no ar)
-        if (inAir && p.anims.currentAnim?.key !== 'hero_jump') {
-            p.play('hero_jump');
-        }
+        // Animação de pulo no ar
+        if (inAir && p.anims.currentAnim?.key !== 'hero_jump') p.play('hero_jump');
 
-        // --- PULO INDEPENDENTE ---
-        if (Phaser.Input.Keyboard.JustDown(input.up)) {
+        // --- PULO ---
+        if (jumpPressed) {
             if (canJump) {
                 p.setVelocityY(jumpVel);
                 p.setData('coyote', 0);

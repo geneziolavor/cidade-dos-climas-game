@@ -130,12 +130,12 @@ export class PreloadScene extends Phaser.Scene {
     }
 
     _drawHero(g, pose) {
-        // ---- posições dos membros por pose ----
+        // ---- posições dos membros por pose (canvas 60x72) ----
         const poses = {
-            idle: { lfy: 52, rfy: 52, lfx: 14, rfx: 34, lax: 6,  ray: 26, lay: 28, rax: 48 },
-            run1: { lfy: 48, rfy: 56, lfx: 10, rfx: 36, lax: 4,  ray: 22, lay: 30, rax: 50 },
-            run2: { lfy: 56, rfy: 48, lfx: 16, rfx: 30, lax: 8,  ray: 30, lay: 22, rax: 46 },
-            jump: { lfy: 44, rfy: 44, lfx: 12, rfx: 36, lax: 4,  ray: 20, lay: 20, rax: 50 },
+            idle: { lfy: 54, rfy: 54, lfx: 13, rfx: 35, lay: 28, ray: 26, lax: 5,  rax: 49 },
+            run1: { lfy: 50, rfy: 58, lfx:  8, rfx: 38, lay: 30, ray: 21, lax: 3,  rax: 52 },
+            run2: { lfy: 58, rfy: 50, lfx: 18, rfx: 28, lay: 21, ray: 30, lax: 9,  rax: 46 },
+            jump: { lfy: 46, rfy: 46, lfx: 10, rfx: 36, lay: 20, ray: 20, lax: 3,  rax: 52 },
         };
         const p = poses[pose] || poses.idle;
 
