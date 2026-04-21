@@ -1,0 +1,40 @@
+ O volume na unidade C ‚ Acer
+ O N£mero de S‚rie do Volume ‚ CC6F-278B
+
+ Pasta de C:\Users\genez\jogojavascritp
+
+18/04/2026  16:34    <DIR>          .
+18/04/2026  09:57    <DIR>          ..
+29/03/2026  21:42    <DIR>          .agent
+18/04/2026  16:23    <DIR>          android
+18/04/2026  16:18               110 capacitor.config.json
+18/04/2026  16:19                 0 cap_output.txt
+29/03/2026  21:44             2.499 cidade-climas-game.md
+15/04/2026  21:12                 0 cidade-climas-game@0.0.0
+14/04/2026  23:19               333 debug.js
+14/04/2026  21:47    <DIR>          deploy
+18/04/2026  16:34                 0 dir_output.txt
+18/04/2026  16:34                 0 dir_p.txt
+31/03/2026  05:30    <DIR>          docs
+01/04/2026  23:19             1.079 download.js
+02/04/2026  12:08             2.277 game_overhaul_plan.md
+18/04/2026  16:20                 0 gradle_build.log
+18/04/2026  16:25             1.061 index.html
+15/04/2026  22:03         7.825.134 jogo_cidade_climas.zip
+18/04/2026  16:17    <DIR>          node_modules
+18/04/2026  16:34                 0 node_version.txt
+15/04/2026  21:12                 0 npm
+18/04/2026  16:33           101.030 package-lock.json
+18/04/2026  16:17               438 package.json
+29/03/2026  21:55    <DIR>          public
+14/04/2026  21:48             6.677 README.md
+02/04/2026  14:37             1.642 remove_bg.js
+14/04/2026  21:37    <DIR>          src
+30/03/2026  21:07             2.242 task.md
+15/04/2026  19:18                46 test.js
+01/04/2026  23:18               383 unzip.py
+14/04/2026  21:49               305 vite.config.js
+15/04/2026  20:53             3.435 vite.err
+15/04/2026  20:52               750 vite.log
+              24 arquivo(s)      7.949.441 bytes
+               9 pasta(s)   116.763.619.328 bytes dispon¡veis

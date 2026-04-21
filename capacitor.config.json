@@ -1,0 +1,6 @@
+{
+  "appId": "com.ceitec.game",
+  "appName": "CeitecGame",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

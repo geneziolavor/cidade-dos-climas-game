@@ -1,0 +1,1 @@
+[['PreloadScene', 'LoginScene', 'MenuScene', 'LevelSelectScene', 'TutorialScene', 'GameScene', 'QuizScene'], ['assets/dude.png', 'assets/praia_bg_new.png', 'assets/serra_bg_new.png', 'assets/sertao_bg_new.png'], {'encontrado': {'encontrado': {'asset}': 'error);'}, "undefined') {\n  console.log('Phaser carregado corretamente": ''}}]

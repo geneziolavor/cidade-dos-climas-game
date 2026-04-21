@@ -1,0 +1,47 @@
+[2m19:49:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mTypeError[22m: Cannot read properties of undefined (reading 'isParent')
+[39m > World.collideObjects node_modules/phaser/dist/phaser.js:150453:20
+ > Collider.update node_modules/phaser/dist/phaser.js:145245:19
+ > World.update node_modules/phaser/dist/phaser.js:149602:29
+ > EventEmitter.emit node_modules/phaser/dist/phaser.js:220:32
+ > Systems.step node_modules/phaser/dist/phaser.js:201009:15
+ > SceneManager.update node_modules/phaser/dist/phaser.js:198248:20
+ > Game.step node_modules/phaser/dist/phaser.js:17204:19
+ > TimeStep.step node_modules/phaser/dist/phaser.js:18240:13
+ > step node_modules/phaser/dist/phaser.js:31352:18
+
+[2m20:29:27[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mError[22m: WebGL unsupported
+[39m > WebGLRenderer.init node_modules/phaser/dist/phaser.js:180875:18
+ > new WebGLRenderer node_modules/phaser/dist/phaser.js:180834:13
+ > CreateRenderer node_modules/phaser/dist/phaser.js:16569:28
+ > Game.boot node_modules/phaser/dist/phaser.js:17092:8
+ > DOMContentLoaded node_modules/phaser/dist/phaser.js:30958:8
+ > new Game node_modules/phaser/dist/phaser.js:17064:8
+ > src/main.js?t=1776293027252:33:14
+
+[2m20:31:21[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mError[22m: Framebuffer status: Framebuffer Unsupported
+[39m > WebGLFramebufferWrapper.createResource node_modules/phaser/dist/phaser.js:193853:18
+ > new WebGLFramebufferWrapper node_modules/phaser/dist/phaser.js:193814:13
+ > WebGLRenderer.createFramebuffer node_modules/phaser/dist/phaser.js:182352:26
+ > RenderTarget.init node_modules/phaser/dist/phaser.js:176955:36
+ > new RenderTarget node_modules/phaser/dist/phaser.js:176926:13
+ > WebGLRenderer.boot node_modules/phaser/dist/phaser.js:181004:28
+ > TextureManager.emit node_modules/phaser/dist/phaser.js:218:32
+ > TextureManager.updatePending node_modules/phaser/dist/phaser.js:216452:17
+ > TextureManager.emit node_modules/phaser/dist/phaser.js:199:34
+ > image.onload node_modules/phaser/dist/phaser.js:216598:22
+
+[2m20:31:21[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWebGL Context lost. Renderer disabled
+[2m20:31:21[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWebGL Context restored. Renderer running again.
+[2m20:38:12[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWebGL Context lost. Renderer disabled
+[2m20:38:14[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWebGL Context restored. Renderer running again.
+[2m20:53:34[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mTypeError[22m: Cannot read properties of undefined (reading 'isParent')
+[39m > World.collideObjects node_modules/phaser/dist/phaser.js:150453:20
+ > Collider.update node_modules/phaser/dist/phaser.js:145245:19
+ > World.update node_modules/phaser/dist/phaser.js:149602:29
+ > EventEmitter.emit node_modules/phaser/dist/phaser.js:220:32
+ > Systems.step node_modules/phaser/dist/phaser.js:201009:15
+ > SceneManager.update node_modules/phaser/dist/phaser.js:198248:20
+ > Game.step node_modules/phaser/dist/phaser.js:17204:19
+ > TimeStep.step node_modules/phaser/dist/phaser.js:18240:13
+ > step node_modules/phaser/dist/phaser.js:31352:18
+
